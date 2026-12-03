@@ -1,0 +1,19 @@
+**/*.deb
+fuzzbench/
+**/__pycache__/
+.logs/
+.results/
+.cache/
+.config/
+# Publish compact final results only
+results/*
+!results/final-v2/
+venv/
+results-old/
+all-results.txt
+
+# Large or regenerated research artifacts
+/final-work/formal/
+/final-work/tuning/
+/a3-work/
+**/target/

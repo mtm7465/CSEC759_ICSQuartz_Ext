@@ -1,0 +1,42 @@
+ICSQuartz final-v2 Docker preflight (read-only)
+Repository: /home/csec759/research/CSEC759_ICSQuartz_Ext
+Date (UTC): 2026-12-03T04:43:15Z
+Docker server: 29.8.0
+Allowed host CPUs: 0,1,2,3,4,5,6,7
+Original six-lane affinity: available
+
+ROLE            IMAGE TAG                                                       STATUS / IMAGE ID (prefix)
+-----------------------------------------------------------------------------------------------------------
+A2 parent       icsquartz-scan-cycle-mutators:a2_p1_stale_valuable_state        PRESENT sha256:45e9d542ea9dc822a6
+A2 parent       icsquartz-scan-cycle-mutators:a2_c1_state_changes               PRESENT sha256:76e3edcd3b9e0585a0
+A2 parent       icsquartz-scan-cycle-mutators:a2_v1_easy_rearm                  PRESENT sha256:c8d9ed6c66e7034b62
+A3 target       icsquartz-a3-rebuilt:p1                                         PRESENT sha256:f5b3ef8871d074b3cc
+A3 target       icsquartz-a3-rebuilt:c1                                         PRESENT sha256:4dbdcb0502a710e0b9
+A3 target       icsquartz-a3-rebuilt:v1                                         PRESENT sha256:f02a7b284cc4e4dcee
+PLC compiler    plc-compiler-latest:scan_cycle_aircraft_oobw_4                  PRESENT sha256:42d17d13027d72ba03
+PLC compiler    plc-compiler-latest:scan_cycle_aircraft_oobw_5                  PRESENT sha256:ab920b8f9c9451a80c
+PLC compiler    plc-compiler-latest:scan_cycle_anaerobic_oobw_1                 PRESENT sha256:abba09cc987e73c9da
+Final target    icsquartz-final:w0-a3                                           PRESENT sha256:3cbd023e63877774f4
+Final target    icsquartz-final:t1-a3                                           PRESENT sha256:fe181f2fc3210c19a5
+Final target    icsquartz-final:t2-a3                                           PRESENT sha256:9bee1137792db43c3e
+
+Required repository files:
+PRESENT fuzzers/icsquartz/Dockerfile.a3-offline
+PRESENT fuzzers/icsquartz/src/scan_cycle/retention.rs
+PRESENT fuzzers/icsquartz/src/scan_cycle/feedback.rs
+PRESENT compiler/latest.Dockerfile
+PRESENT final-work/environment/Dockerfile.w0-a3
+PRESENT final-work/environment/Dockerfile.t1-a3
+PRESENT final-work/environment/Dockerfile.t2-a3
+PRESENT final-work/scripts/run-final-seed-libafl6-v2.sh
+PRESENT final-work/scripts/run-final-parallel-libafl6-v2.sh
+PRESENT final-work/scripts/aggregate-icsquartz-final-v2.py
+PRESENT benchmarks/a2_p1_stale_valuable_state/src/program.st
+PRESENT benchmarks/a2_c1_state_changes/src/program.st
+PRESENT benchmarks/a2_v1_easy_rearm/src/program.st
+PRESENT benchmarks/scan_cycle_aircraft_oobw_4/src/program.st
+PRESENT benchmarks/scan_cycle_aircraft_oobw_5/src/program.st
+PRESENT benchmarks/scan_cycle_anaerobic_oobw_1/src/program.st
+
+SUMMARY: missing Docker image tags=0; missing required repository files=0
+This does not verify binary identity, executable behavior, clean builds, or fuzzing results.

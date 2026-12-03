@@ -1,0 +1,14 @@
+{
+  "source_root": "/home/csec759/research/ICSQuartz/final-work/formal/v2",
+  "expected_runs": 180,
+  "valid_runs": 180,
+  "problems": 0,
+  "complete": true,
+  "methods": "120s cap; one worker; primary seeds 1002-1011; first objective = earliest monitor snapshot with objectives>0",
+  "warnings": [
+    "Objectives have not been classified as unique vulnerabilities.",
+    "First-seen times are monitor observations, not exact crash timestamps.",
+    "Reported stale counters are feedback-monitor values, not global reset rates.",
+    "B1/H1 differ in maximum patience as well as depth step."
+  ]
+}

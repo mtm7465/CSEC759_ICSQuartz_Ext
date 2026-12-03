@@ -1,0 +1,11 @@
+=== PACKAGED EVIDENCE VERIFICATION ===
+Original manifest entries: 1503
+Compressed files indexed: 63
+Compressed evidence verified: 63
+Other raw files verified: 435
+Campaigns verified: 21
+Manifest files covered: 498
+Corpus files intentionally omitted: 1005
+Other omitted files: 0
+
+PASS: All packaged raw evidence matches original hashes

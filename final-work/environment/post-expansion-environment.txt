@@ -1,0 +1,39 @@
+=== POST-EXPANSION ENVIRONMENT ===
+2026-11-24T08:12:13-05:00
+=== DISK CONFIGURATION ===
+NAME     SIZE TYPE FSTYPE   MOUNTPOINTS
+fd0        4K disk          
+loop0      4K loop squashfs /snap/bare/5
+loop1   74.3M loop squashfs /snap/core22/1612
+loop2     74M loop squashfs /snap/core22/2955
+loop3   66.8M loop squashfs /snap/core24/2124
+loop4  271.2M loop squashfs /snap/firefox/4848
+loop5  260.8M loop squashfs /snap/firefox/8863
+loop6  505.1M loop squashfs /snap/gnome-42-2204/176
+loop7  531.5M loop squashfs /snap/gnome-42-2204/263
+loop8  614.5M loop squashfs /snap/gnome-46-2404/164
+loop9   91.7M loop squashfs /snap/gtk-common-themes/1535
+loop10   402M loop squashfs /snap/mesa-2404/1839
+loop11  12.2M loop squashfs /snap/snap-store/1216
+loop12  11.6M loop squashfs /snap/snap-store/1468
+loop13  50.3M loop squashfs /snap/snapd/27738
+loop14  44.7M loop squashfs /snap/snapd/28254
+loop15   500K loop squashfs /snap/snapd-desktop-integration/178
+loop16   828K loop squashfs /snap/snapd-desktop-integration/391
+sda      140G disk          
+├─sda1     1M part          
+├─sda2   513M part vfat     /boot/efi
+└─sda3 139.5G part ext4     /
+sr0    156.4M rom  iso9660  /media/csec759/CDROM
+sr1      4.4G rom  iso9660  /media/csec759/Ubuntu 22.04.5 LTS amd64
+=== AVAILABLE STORAGE ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda3       137G   78G   53G  60% /
+=== DOCKER STORAGE ===
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          51        1         27.31GB   4.745GB (17%)
+Containers      10        0         11.11GB   11.11GB (100%)
+Local Volumes   0         0         0B        0B
+Build Cache     303       0         34.73GB   7.407GB
+=== INSTALLED RESIZE UTILITY ===
+cloud-guest-utils	0.32-22-g45fe84a5-0ubuntu1

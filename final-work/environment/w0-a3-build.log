@@ -1,0 +1,64 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.w0-a3
+#1 transferring dockerfile: 910B done
+#1 DONE 0.0s
+
+#2 [context fuzztarget] load .dockerignore
+#2 transferring fuzztarget: 2B done
+#2 DONE 0.0s
+
+#3 [context icsbuild] load metadata for plc-compiler-latest:scan_cycle_aircraft_oobw_4
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/icsquartz-a3-rebuilt:p1
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [context fuzztarget] load from client
+#6 DONE 0.0s
+
+#7 [stage-0 1/4] FROM docker.io/library/icsquartz-a3-rebuilt:p1@sha256:f5b3ef8871d074b3cc2390e3a0b174b2095d1bd6d2ff91f9fb331d1a5ef15728
+#7 resolve docker.io/library/icsquartz-a3-rebuilt:p1@sha256:f5b3ef8871d074b3cc2390e3a0b174b2095d1bd6d2ff91f9fb331d1a5ef15728 0.0s done
+#7 DONE 0.0s
+
+#8 [context icsbuild] plc-compiler-latest:scan_cycle_aircraft_oobw_4
+#8 resolve docker.io/library/plc-compiler-latest:scan_cycle_aircraft_oobw_4
+#8 resolve docker.io/library/plc-compiler-latest:scan_cycle_aircraft_oobw_4 0.4s done
+#8 CACHED
+
+#6 [context fuzztarget] load from client
+#6 transferring fuzztarget: 1.98kB done
+#6 DONE 0.0s
+
+#7 [stage-0 1/4] FROM docker.io/library/icsquartz-a3-rebuilt:p1@sha256:f5b3ef8871d074b3cc2390e3a0b174b2095d1bd6d2ff91f9fb331d1a5ef15728
+#7 CACHED
+
+#9 [stage-0 2/4] COPY --from=icsbuild /build/libs/ /build/libs/
+#9 DONE 0.1s
+
+#10 [stage-0 3/4] COPY --from=fuzztarget icsquartz/harness.c /build/harness.c
+#10 DONE 0.0s
+
+#11 [stage-0 4/4] RUN set -eux;     test -s /build/libs/libmain.a;     test -s /build/harness.c;     /icsquartz/target/release/libafl_cxx       -fsanitize=address       -fsanitize-coverage=trace-pc-guard       -L /build/libs/       -no-pie       /build/harness.c       -Wl,--allow-multiple-definition       -Wl,-Bstatic       -lmain       -liec61131std       -lglibcWrappers       -Wl,-Bdynamic       -o /out/icsfuzz-demo;     chmod +x /out/icsfuzz-demo
+#11 0.175 + test -s /build/libs/libmain.a
+#11 0.175 + test -s /build/harness.c
+#11 0.175 + /icsquartz/target/release/libafl_cxx -fsanitize=address -fsanitize-coverage=trace-pc-guard -L /build/libs/ -no-pie /build/harness.c -Wl,--allow-multiple-definition -Wl,-Bstatic -lmain -liec61131std -lglibcWrappers -Wl,-Bdynamic -o /out/icsfuzz-demo
+#11 0.192 clang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+#11 1.544 + chmod +x /out/icsfuzz-demo
+#11 DONE 1.6s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 1.2s done
+#12 exporting manifest sha256:4c62d8f427ad8e6186e65ab6b3e1c60b832e004371bcefbced171bd686a86d49 done
+#12 exporting config sha256:e55215ce815603286d2944f784475998e05205f70818c6fdd0de1684e1074dc0 done
+#12 exporting attestation manifest sha256:2ae849a166003302671781421f67f31775133e248dbb71b3666730a3f391a1bb done
+#12 exporting manifest list sha256:3cbd023e63877774f494b207d9b4a4072887dcd7c972d06ddd2c6c3dbb5e34b9 done
+#12 naming to docker.io/library/icsquartz-final:w0-a3 done
+#12 unpacking to docker.io/library/icsquartz-final:w0-a3
+#12 unpacking to docker.io/library/icsquartz-final:w0-a3 0.3s done
+#12 DONE 1.5s

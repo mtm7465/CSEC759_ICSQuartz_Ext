@@ -1,0 +1,15 @@
+=== RESTRICTED TIME ANALYSIS ===
+Observation horizon: 120 seconds
+Total campaigns: 21
+C1 / B0: 3.913 seconds (n=3)
+C1 / H1: 3.685 seconds (n=3)
+P1 / B0: 45.910 seconds (n=3)
+P1 / B1: 38.224 seconds (n=3)
+P1 / H1: 47.821 seconds (n=3)
+V1 / B0: 81.708 seconds (n=3)
+V1 / H1: 51.931 seconds (n=3)
+
+Nondetections contribute the observation horizon.
+Lower restricted mean time is preferable.
+This is not the mean time among successful runs.
+Campaign completion must be verified separately.

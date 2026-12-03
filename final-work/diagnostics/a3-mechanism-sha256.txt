@@ -1,0 +1,5 @@
+a19d6a2696a3617f617401d972629310cc60e0e42d89c631a83b2fe57f169251  a3-work/mechanism/b0-memory.log
+476d0deedb48b352c0966d6a3fa09510131d26646207dcf2834b91deaedf30cc  a3-work/mechanism/b0-trace.log
+cf8dba76bdbb9a28a6484fac83978f5ee4c48a1e91368326faa392604b33a305  a3-work/mechanism/h1-depthstep1.log
+7f223d49ab7c9fd15318520a28664fc211a34114b7af64e9ea7fa41859b024de  a3-work/mechanism/h1-memory.log
+766ce9379d49812eb4e37ea8c1cca65d360d80ca78a3758023cb03a66ad407d8  a3-work/mechanism/h1-trace.log

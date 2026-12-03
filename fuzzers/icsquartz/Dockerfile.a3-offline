@@ -1,0 +1,32 @@
+# A3 H1 offline development build.
+# Parent: locally built A2 P1 image from pinned ICSQuartz.
+
+FROM icsquartz-scan-cycle-mutators:a2_p1_stale_valuable_state
+
+ENV PATH="/usr/local/cargo/bin:${PATH}"
+
+# Replace the old Rust source with the modified A3 source.
+COPY src/ /icsquartz/src/
+
+# Compile H1 using the existing pinned dependencies.
+RUN cd /icsquartz && \
+    cargo build --release --locked --offline \
+      --features "scan_cycle scan_cycle_mutations"
+
+# Relink the P1 harness against the newly compiled Rust code.
+RUN set -eux; \
+    /icsquartz/target/release/libafl_cxx \
+      -fsanitize=address \
+      -fsanitize-coverage=trace-pc-guard \
+      -L /build/libs/ \
+      -v \
+      -no-pie \
+      /build/harness.* \
+      -Wl,--allow-multiple-definition \
+      -Wl,-Bstatic \
+      -lmain \
+      -liec61131std \
+      -lglibcWrappers \
+      -Wl,-Bdynamic \
+      -o /out/icsfuzz-demo; \
+    chmod +x /out/icsfuzz-demo

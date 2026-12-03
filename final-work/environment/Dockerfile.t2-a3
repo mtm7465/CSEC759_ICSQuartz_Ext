@@ -1,0 +1,29 @@
+FROM icsquartz-a3-rebuilt:p1
+
+LABEL org.csec759.benchmark="scan_cycle_anaerobic_oobw_1"
+LABEL org.csec759.variant="frozen-a3"
+
+# Replace P1's compiled PLC libraries with T1's libraries.
+COPY --from=icsbuild /build/libs/ /build/libs/
+
+# Replace P1's harness with T1's harness.
+COPY --from=fuzztarget icsquartz/harness.c /build/harness.c
+
+# Link T1 against the previously compiled A3 Rust toolchain.
+RUN set -eux; \
+    test -s /build/libs/libmain.a; \
+    test -s /build/harness.c; \
+    /icsquartz/target/release/libafl_cxx \
+      -fsanitize=address \
+      -fsanitize-coverage=trace-pc-guard \
+      -L /build/libs/ \
+      -no-pie \
+      /build/harness.c \
+      -Wl,--allow-multiple-definition \
+      -Wl,-Bstatic \
+      -lmain \
+      -liec61131std \
+      -lglibcWrappers \
+      -Wl,-Bdynamic \
+      -o /out/icsfuzz-demo; \
+    chmod +x /out/icsfuzz-demo

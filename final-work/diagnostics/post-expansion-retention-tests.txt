@@ -1,0 +1,13 @@
+=== ICSQuartz A3 Retention Smoke Test ===
+Using Rust compiler inside Docker image.
+
+running 4 tests
+test tests::deeper_state_has_more_patience ... ok
+test tests::shallow_state_is_retained_once ... ok
+test tests::patience_is_bounded ... ok
+test tests::same_streak_can_have_different_decisions ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+PASS: Retention policy tests completed.

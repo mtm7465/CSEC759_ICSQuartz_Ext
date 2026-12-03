@@ -1,0 +1,954 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from latest.Dockerfile
+#1 transferring dockerfile: 1.39kB done
+#1 DONE 0.0s
+
+#2 [context fuzztarget] load .dockerignore
+#2 transferring fuzztarget: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for ghcr.io/corbanvilla/rusty-address-sanitizer:address-sanitizer-x86_64
+#3 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [stage-0  1/14] FROM ghcr.io/corbanvilla/rusty-address-sanitizer:address-sanitizer-x86_64@sha256:a353e6469020e741020310d9589bba6e239aef4ae2bdf62fc2c2261bf28efaf4
+#5 resolve ghcr.io/corbanvilla/rusty-address-sanitizer:address-sanitizer-x86_64@sha256:a353e6469020e741020310d9589bba6e239aef4ae2bdf62fc2c2261bf28efaf4 done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 1.30kB done
+#6 DONE 0.0s
+
+#7 [context fuzztarget] load from client
+#7 transferring fuzztarget: 2.42kB done
+#7 DONE 0.0s
+
+#8 [stage-0  5/14] COPY ./libs/wrappers/ ./wrappers
+#8 CACHED
+
+#9 [stage-0  4/14] COPY ./libs/oscat/ ./oscat
+#9 CACHED
+
+#10 [stage-0  7/14] RUN cp /rusty/target/debug/libiec61131std.a .
+#10 CACHED
+
+#11 [stage-0  6/14] WORKDIR /build/libs
+#11 CACHED
+
+#12 [stage-0  8/14] RUN clang++-14 -g -fsanitize=address         -c         -o /tmp/glibcWrappers.o         /libs/wrappers/glibc_wrappers/glibc_wrappers.cpp &&     ar rcs         libglibcWrappers.a         /tmp/glibcWrappers.o
+#12 CACHED
+
+#13 [stage-0  2/14] WORKDIR /libs
+#13 CACHED
+
+#14 [stage-0  3/14] RUN cp -R /rusty/libs/stdlib/iec61131-st/ .
+#14 CACHED
+
+#15 [stage-0  9/14] WORKDIR /build/src
+#15 CACHED
+
+#16 [stage-0 10/14] COPY --from=fuzztarget src/* .
+#16 DONE 0.0s
+
+#17 [stage-0 11/14] WORKDIR /build/ir
+#17 DONE 0.0s
+
+#18 [stage-0 12/14] RUN plc     --ir     -o main.ll     /build/src/**/*.st     /libs/wrappers/codesys/*.st /libs/wrappers/codesys/**/*.st /libs/wrappers/glibc_wrappers/*.st /rusty/libs/stdlib/iec61131-st/*.st
+#18 0.199 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.199   [0m[34m┌─[0m /libs/wrappers/codesys/MemUtils/POUs.st:1:19
+#18 0.199   [0m[34m│[0m
+#18 0.199 [0m[34m1[0m [0m[34m│[0m FUNCTION MemSet : [0m[33mPOINTER[0m TO BYTE
+#18 0.199   [0m[34m│[0m                   [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.199 
+#18 0.199 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.199   [0m[34m┌─[0m /libs/wrappers/codesys/MemUtils/POUs.st:3:17
+#18 0.199   [0m[34m│[0m
+#18 0.199 [0m[34m3[0m [0m[34m│[0m     pbyBuffer : [0m[33mPOINTER[0m TO BYTE; // start of memory to set
+#18 0.199   [0m[34m│[0m                 [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.199 
+#18 0.199 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.199    [0m[34m┌─[0m /libs/wrappers/codesys/MemUtils/POUs.st:14:13
+#18 0.199    [0m[34m│[0m
+#18 0.199 [0m[34m14[0m [0m[34m│[0m     pDest : [0m[33mPOINTER[0m TO BYTE; // pointer to destination
+#18 0.199    [0m[34m│[0m             [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.200 
+#18 0.200 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.200    [0m[34m┌─[0m /libs/wrappers/codesys/MemUtils/POUs.st:16:15
+#18 0.200    [0m[34m│[0m
+#18 0.200 [0m[34m16[0m [0m[34m│[0m     pSource : [0m[33mPOINTER[0m TO BYTE; // pointer to source
+#18 0.200    [0m[34m│[0m               [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.200 
+#18 0.200 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.200    [0m[34m┌─[0m /libs/wrappers/codesys/SysFile/DataTypes.st:26:32
+#18 0.200    [0m[34m│[0m
+#18 0.200 [0m[34m26[0m [0m[34m│[0m TYPE SysFile__RTS_IEC_HANDLE : [0m[33mPOINTER[0m TO BYTE;
+#18 0.200    [0m[34m│[0m                                [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.200 
+#18 0.200 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.200    [0m[34m┌─[0m /libs/wrappers/codesys/SysFile/DataTypes.st:29:23
+#18 0.200    [0m[34m│[0m
+#18 0.200 [0m[34m29[0m [0m[34m│[0m TYPE RTS_IEC_HANDLE : [0m[33mPOINTER[0m TO BYTE;
+#18 0.200    [0m[34m│[0m                       [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.200 
+#18 0.200 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.200   [0m[34m┌─[0m /libs/wrappers/codesys/SysMem/POUs.st:1:22
+#18 0.200   [0m[34m│[0m
+#18 0.200 [0m[34m1[0m [0m[34m│[0m FUNCTION SysMemSet : [0m[33mPOINTER[0m TO BYTE
+#18 0.200   [0m[34m│[0m                      [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.200 
+#18 0.201 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.201   [0m[34m┌─[0m /libs/wrappers/codesys/SysMem/POUs.st:3:13
+#18 0.201   [0m[34m│[0m
+#18 0.201 [0m[34m3[0m [0m[34m│[0m     pDest : [0m[33mPOINTER[0m TO BYTE; // start of memory to set
+#18 0.201   [0m[34m│[0m             [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.201 
+#18 0.201 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.201    [0m[34m┌─[0m /libs/wrappers/codesys/SysMem/POUs.st:12:22
+#18 0.201    [0m[34m│[0m
+#18 0.201 [0m[34m12[0m [0m[34m│[0m FUNCTION SysMemCpy : [0m[33mPOINTER[0m TO BYTE
+#18 0.201    [0m[34m│[0m                      [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.201 
+#18 0.201 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.201    [0m[34m┌─[0m /libs/wrappers/codesys/SysMem/POUs.st:14:13
+#18 0.201    [0m[34m│[0m
+#18 0.201 [0m[34m14[0m [0m[34m│[0m     pDest : [0m[33mPOINTER[0m TO BYTE; // pointer to destination
+#18 0.201    [0m[34m│[0m             [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.201 
+#18 0.201 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.201    [0m[34m┌─[0m /libs/wrappers/codesys/SysMem/POUs.st:15:12
+#18 0.201    [0m[34m│[0m
+#18 0.201 [0m[34m15[0m [0m[34m│[0m     pSrc : [0m[33mPOINTER[0m TO BYTE; // pointer to source
+#18 0.201    [0m[34m│[0m            [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.201 
+#18 0.201 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.201    [0m[34m┌─[0m /libs/wrappers/codesys/SysMem/POUs.st:23:23
+#18 0.201    [0m[34m│[0m
+#18 0.201 [0m[34m23[0m [0m[34m│[0m FUNCTION SysMemMove : [0m[33mPOINTER[0m TO BYTE
+#18 0.201    [0m[34m│[0m                       [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.201 
+#18 0.201 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.201    [0m[34m┌─[0m /libs/wrappers/codesys/SysMem/POUs.st:25:13
+#18 0.201    [0m[34m│[0m
+#18 0.201 [0m[34m25[0m [0m[34m│[0m     pDest : [0m[33mPOINTER[0m TO BYTE; // pointer to destination
+#18 0.201    [0m[34m│[0m             [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.201 
+#18 0.201 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.201    [0m[34m┌─[0m /libs/wrappers/codesys/SysMem/POUs.st:26:12
+#18 0.201    [0m[34m│[0m
+#18 0.201 [0m[34m26[0m [0m[34m│[0m     pSrc : [0m[33mPOINTER[0m TO BYTE; // pointer to source
+#18 0.201    [0m[34m│[0m            [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.201 
+#18 0.216 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.216    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:12:20
+#18 0.216    [0m[34m│[0m
+#18 0.216 [0m[34m12[0m [0m[34m│[0m FUNCTION __fopen : [0m[33mPOINTER[0m TO BYTE
+#18 0.216    [0m[34m│[0m                    [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.216 
+#18 0.216 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.216    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:22:10
+#18 0.216    [0m[34m│[0m
+#18 0.216 [0m[34m22[0m [0m[34m│[0m    ptr : [0m[33mPOINTER[0m TO BYTE;
+#18 0.216    [0m[34m│[0m          [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.216 
+#18 0.216 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.216    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:25:13
+#18 0.216    [0m[34m│[0m
+#18 0.216 [0m[34m25[0m [0m[34m│[0m    stream : [0m[33mPOINTER[0m TO BYTE;
+#18 0.216    [0m[34m│[0m             [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.216 
+#18 0.216 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.216    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:32:12
+#18 0.216    [0m[34m│[0m
+#18 0.216 [0m[34m32[0m [0m[34m│[0m    hFile : [0m[33mPOINTER[0m TO BYTE; 
+#18 0.216    [0m[34m│[0m            [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.217 
+#18 0.217 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.217    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:37:21
+#18 0.217    [0m[34m│[0m
+#18 0.217 [0m[34m37[0m [0m[34m│[0m FUNCTION __memcpy : [0m[33mPOINTER[0m TO BYTE
+#18 0.217    [0m[34m│[0m                     [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.217 
+#18 0.217 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.217    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:39:11
+#18 0.217    [0m[34m│[0m
+#18 0.217 [0m[34m39[0m [0m[34m│[0m    dest : [0m[33mPOINTER[0m TO BYTE;
+#18 0.217    [0m[34m│[0m           [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.217 
+#18 0.217 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.217    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:40:10
+#18 0.217    [0m[34m│[0m
+#18 0.217 [0m[34m40[0m [0m[34m│[0m    src : [0m[33mPOINTER[0m TO BYTE;
+#18 0.217    [0m[34m│[0m          [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.217 
+#18 0.217 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.217    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:46:19
+#18 0.217    [0m[34m│[0m
+#18 0.217 [0m[34m46[0m [0m[34m│[0m FUNCTION memcpy : [0m[33mPOINTER[0m TO BYTE
+#18 0.217    [0m[34m│[0m                   [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.217 
+#18 0.217 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.217    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:48:11
+#18 0.217    [0m[34m│[0m
+#18 0.217 [0m[34m48[0m [0m[34m│[0m    dest : [0m[33mPOINTER[0m TO BYTE;
+#18 0.217    [0m[34m│[0m           [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.217 
+#18 0.217 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.217    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:49:10
+#18 0.217    [0m[34m│[0m
+#18 0.217 [0m[34m49[0m [0m[34m│[0m    src : [0m[33mPOINTER[0m TO BYTE;
+#18 0.217    [0m[34m│[0m          [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.217 
+#18 0.218 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.218    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:55:21
+#18 0.218    [0m[34m│[0m
+#18 0.218 [0m[34m55[0m [0m[34m│[0m FUNCTION __memset : [0m[33mPOINTER[0m TO BYTE
+#18 0.218    [0m[34m│[0m                     [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.218 
+#18 0.218 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.218    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:57:11
+#18 0.218    [0m[34m│[0m
+#18 0.218 [0m[34m57[0m [0m[34m│[0m    dest : [0m[33mPOINTER[0m TO BYTE;
+#18 0.218    [0m[34m│[0m           [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.218 
+#18 0.218 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.218    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:64:20
+#18 0.218    [0m[34m│[0m
+#18 0.218 [0m[34m64[0m [0m[34m│[0m FUNCTION memmove : [0m[33mPOINTER[0m TO BYTE
+#18 0.218    [0m[34m│[0m                    [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.218 
+#18 0.218 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.218    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:66:11
+#18 0.218    [0m[34m│[0m
+#18 0.218 [0m[34m66[0m [0m[34m│[0m    dest : [0m[33mPOINTER[0m TO BYTE;
+#18 0.218    [0m[34m│[0m           [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.218 
+#18 0.218 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.218    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:67:10
+#18 0.218    [0m[34m│[0m
+#18 0.218 [0m[34m67[0m [0m[34m│[0m    src : [0m[33mPOINTER[0m TO BYTE;
+#18 0.218    [0m[34m│[0m          [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.218 
+#18 0.218 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.218    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:82:10
+#18 0.218    [0m[34m│[0m
+#18 0.218 [0m[34m82[0m [0m[34m│[0m    dest: [0m[33mPOINTER[0m TO BYTE;
+#18 0.218    [0m[34m│[0m          [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.218 
+#18 0.218 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.218    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:90:13
+#18 0.218    [0m[34m│[0m
+#18 0.218 [0m[34m90[0m [0m[34m│[0m     pDest : [0m[33mPOINTER[0m TO BYTE; // pointer to destination
+#18 0.218    [0m[34m│[0m             [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.218 
+#18 0.219 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.219    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:92:15
+#18 0.219    [0m[34m│[0m
+#18 0.219 [0m[34m92[0m [0m[34m│[0m     pSource : [0m[33mPOINTER[0m TO BYTE; // pointer to source
+#18 0.219    [0m[34m│[0m               [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.219 
+#18 0.219 [0m[1m[38;5;11mwarning[E015][0m[1m: `POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.219    [0m[34m┌─[0m /libs/wrappers/glibc_wrappers/glibc_wrappers.st:99:27
+#18 0.219    [0m[34m│[0m
+#18 0.219 [0m[34m99[0m [0m[34m│[0m FUNCTION GetCodePointer : [0m[33mPOINTER[0m TO LINT
+#18 0.219    [0m[34m│[0m                           [0m[33m^^^^^^^[0m [0m[33m`POINTER TO` is not a standard keyword, use `REF_TO` instead[0m
+#18 0.219 
+#18 0.268 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'UDINT' to 'DINT'.[0m
+#18 0.268     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/arithmetic_functions.st:191:48
+#18 0.268     [0m[34m│[0m
+#18 0.268 [0m[34m191[0m [0m[34m│[0m     EXPT__REAL__UDINT := EXPT__REAL__DINT(in1, [0m[33min2[0m);
+#18 0.268     [0m[34m│[0m                                                [0m[33m^^^[0m [0m[33mImplicit downcast from 'UDINT' to 'DINT'.[0m
+#18 0.268 
+#18 0.268 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'DINT'.[0m
+#18 0.268     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/arithmetic_functions.st:199:48
+#18 0.268     [0m[34m│[0m
+#18 0.268 [0m[34m199[0m [0m[34m│[0m     EXPT__REAL__ULINT := EXPT__REAL__DINT(in1, [0m[33min2[0m);
+#18 0.268     [0m[34m│[0m                                                [0m[33m^^^[0m [0m[33mImplicit downcast from 'ULINT' to 'DINT'.[0m
+#18 0.268 
+#18 0.268 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LINT' to 'DINT'.[0m
+#18 0.268     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/arithmetic_functions.st:223:47
+#18 0.268     [0m[34m│[0m
+#18 0.268 [0m[34m223[0m [0m[34m│[0m     EXPT__REAL__LINT := EXPT__REAL__DINT(in1, [0m[33min2[0m);
+#18 0.268     [0m[34m│[0m                                               [0m[33m^^^[0m [0m[33mImplicit downcast from 'LINT' to 'DINT'.[0m
+#18 0.268 
+#18 0.268 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'UDINT' to 'DINT'.[0m
+#18 0.268     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/arithmetic_functions.st:247:50
+#18 0.268     [0m[34m│[0m
+#18 0.268 [0m[34m247[0m [0m[34m│[0m     EXPT__LREAL__UDINT := EXPT__LREAL__DINT(in1, [0m[33min2[0m);
+#18 0.268     [0m[34m│[0m                                                  [0m[33m^^^[0m [0m[33mImplicit downcast from 'UDINT' to 'DINT'.[0m
+#18 0.268 
+#18 0.268 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'DINT'.[0m
+#18 0.268     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/arithmetic_functions.st:255:50
+#18 0.268     [0m[34m│[0m
+#18 0.268 [0m[34m255[0m [0m[34m│[0m     EXPT__LREAL__ULINT := EXPT__LREAL__DINT(in1, [0m[33min2[0m);
+#18 0.268     [0m[34m│[0m                                                  [0m[33m^^^[0m [0m[33mImplicit downcast from 'ULINT' to 'DINT'.[0m
+#18 0.268 
+#18 0.268 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LINT' to 'DINT'.[0m
+#18 0.268     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/arithmetic_functions.st:279:49
+#18 0.268     [0m[34m│[0m
+#18 0.268 [0m[34m279[0m [0m[34m│[0m     EXPT__LREAL__LINT := EXPT__LREAL__DINT(in1, [0m[33min2[0m);
+#18 0.268     [0m[34m│[0m                                                 [0m[33m^^^[0m [0m[33mImplicit downcast from 'LINT' to 'DINT'.[0m
+#18 0.268 
+#18 0.269 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'DWORD'.[0m
+#18 0.269    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_conversion.st:10:23
+#18 0.269    [0m[34m│[0m
+#18 0.269 [0m[34m10[0m [0m[34m│[0m     LWORD_TO_DWORD := [0m[33min[0m;
+#18 0.269    [0m[34m│[0m                       [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'DWORD'.[0m
+#18 0.269 
+#18 0.269 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'WORD'.[0m
+#18 0.269    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_conversion.st:22:22
+#18 0.269    [0m[34m│[0m
+#18 0.269 [0m[34m22[0m [0m[34m│[0m     LWORD_TO_WORD := [0m[33min[0m;
+#18 0.269    [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'WORD'.[0m
+#18 0.269 
+#18 0.269 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'BYTE'.[0m
+#18 0.269    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_conversion.st:34:22
+#18 0.269    [0m[34m│[0m
+#18 0.269 [0m[34m34[0m [0m[34m│[0m     LWORD_TO_BYTE := [0m[33min[0m;
+#18 0.269    [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'BYTE'.[0m
+#18 0.270 
+#18 0.270 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DWORD' to 'WORD'.[0m
+#18 0.270    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_conversion.st:70:22
+#18 0.270    [0m[34m│[0m
+#18 0.270 [0m[34m70[0m [0m[34m│[0m     DWORD_TO_WORD := [0m[33min[0m;
+#18 0.270    [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'DWORD' to 'WORD'.[0m
+#18 0.270 
+#18 0.270 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DWORD' to 'BYTE'.[0m
+#18 0.270    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_conversion.st:82:22
+#18 0.270    [0m[34m│[0m
+#18 0.270 [0m[34m82[0m [0m[34m│[0m     DWORD_TO_BYTE := [0m[33min[0m;
+#18 0.270    [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'DWORD' to 'BYTE'.[0m
+#18 0.270 
+#18 0.270 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'WORD' to 'BYTE'.[0m
+#18 0.270     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_conversion.st:130:21
+#18 0.270     [0m[34m│[0m
+#18 0.270 [0m[34m130[0m [0m[34m│[0m     WORD_TO_BYTE := [0m[33min[0m;
+#18 0.270     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'WORD' to 'BYTE'.[0m
+#18 0.270 
+#18 0.271 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'LINT'.[0m
+#18 0.271    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:22:22
+#18 0.271    [0m[34m│[0m
+#18 0.271 [0m[34m22[0m [0m[34m│[0m     LWORD_TO_LINT := [0m[33min[0m;
+#18 0.271    [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'LINT'.[0m
+#18 0.271 
+#18 0.271 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'DINT'.[0m
+#18 0.271    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:34:22
+#18 0.272    [0m[34m│[0m
+#18 0.272 [0m[34m34[0m [0m[34m│[0m     LWORD_TO_DINT := [0m[33min[0m;
+#18 0.272    [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'DINT'.[0m
+#18 0.272 
+#18 0.272 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'INT'.[0m
+#18 0.272    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:46:21
+#18 0.272    [0m[34m│[0m
+#18 0.272 [0m[34m46[0m [0m[34m│[0m     LWORD_TO_INT := [0m[33min[0m;
+#18 0.272    [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'INT'.[0m
+#18 0.272 
+#18 0.272 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'SINT'.[0m
+#18 0.272    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:58:22
+#18 0.272    [0m[34m│[0m
+#18 0.272 [0m[34m58[0m [0m[34m│[0m     LWORD_TO_SINT := [0m[33min[0m;
+#18 0.272    [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'SINT'.[0m
+#18 0.272 
+#18 0.272 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'UDINT'.[0m
+#18 0.272    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:82:23
+#18 0.272    [0m[34m│[0m
+#18 0.272 [0m[34m82[0m [0m[34m│[0m     LWORD_TO_UDINT := [0m[33min[0m;
+#18 0.272    [0m[34m│[0m                       [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'UDINT'.[0m
+#18 0.272 
+#18 0.272 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'UINT'.[0m
+#18 0.272    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:94:22
+#18 0.272    [0m[34m│[0m
+#18 0.272 [0m[34m94[0m [0m[34m│[0m     LWORD_TO_UINT := [0m[33min[0m;
+#18 0.272    [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'UINT'.[0m
+#18 0.272 
+#18 0.272 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'USINT'.[0m
+#18 0.272     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:106:23
+#18 0.272     [0m[34m│[0m
+#18 0.272 [0m[34m106[0m [0m[34m│[0m     LWORD_TO_USINT := [0m[33min[0m;
+#18 0.272     [0m[34m│[0m                       [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'USINT'.[0m
+#18 0.272 
+#18 0.272 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DWORD' to 'DINT'.[0m
+#18 0.272     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:142:22
+#18 0.272     [0m[34m│[0m
+#18 0.272 [0m[34m142[0m [0m[34m│[0m     DWORD_TO_DINT := [0m[33min[0m;
+#18 0.272     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'DWORD' to 'DINT'.[0m
+#18 0.272 
+#18 0.272 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DWORD' to 'INT'.[0m
+#18 0.272     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:154:21
+#18 0.272     [0m[34m│[0m
+#18 0.272 [0m[34m154[0m [0m[34m│[0m     DWORD_TO_INT := [0m[33min[0m;
+#18 0.272     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'DWORD' to 'INT'.[0m
+#18 0.273 
+#18 0.273 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DWORD' to 'SINT'.[0m
+#18 0.273     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:166:22
+#18 0.273     [0m[34m│[0m
+#18 0.273 [0m[34m166[0m [0m[34m│[0m     DWORD_TO_SINT := [0m[33min[0m;
+#18 0.273     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'DWORD' to 'SINT'.[0m
+#18 0.273 
+#18 0.273 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DWORD' to 'UINT'.[0m
+#18 0.273     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:202:22
+#18 0.273     [0m[34m│[0m
+#18 0.273 [0m[34m202[0m [0m[34m│[0m     DWORD_TO_UINT := [0m[33min[0m;
+#18 0.273     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'DWORD' to 'UINT'.[0m
+#18 0.273 
+#18 0.273 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DWORD' to 'USINT'.[0m
+#18 0.273     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:214:23
+#18 0.273     [0m[34m│[0m
+#18 0.273 [0m[34m214[0m [0m[34m│[0m     DWORD_TO_USINT := [0m[33min[0m;
+#18 0.273     [0m[34m│[0m                       [0m[33m^^[0m [0m[33mImplicit downcast from 'DWORD' to 'USINT'.[0m
+#18 0.273 
+#18 0.273 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'WORD' to 'INT'.[0m
+#18 0.273     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:250:20
+#18 0.273     [0m[34m│[0m
+#18 0.273 [0m[34m250[0m [0m[34m│[0m     WORD_TO_INT := [0m[33min[0m;
+#18 0.273     [0m[34m│[0m                    [0m[33m^^[0m [0m[33mImplicit downcast from 'WORD' to 'INT'.[0m
+#18 0.273 
+#18 0.273 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'WORD' to 'SINT'.[0m
+#18 0.273     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:262:21
+#18 0.273     [0m[34m│[0m
+#18 0.273 [0m[34m262[0m [0m[34m│[0m     WORD_TO_SINT := [0m[33min[0m;
+#18 0.273     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'WORD' to 'SINT'.[0m
+#18 0.273 
+#18 0.273 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'WORD' to 'USINT'.[0m
+#18 0.273     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:310:22
+#18 0.273     [0m[34m│[0m
+#18 0.273 [0m[34m310[0m [0m[34m│[0m     WORD_TO_USINT := [0m[33min[0m;
+#18 0.273     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'WORD' to 'USINT'.[0m
+#18 0.273 
+#18 0.273 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'BYTE' to 'SINT'.[0m
+#18 0.273     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:358:21
+#18 0.273     [0m[34m│[0m
+#18 0.273 [0m[34m358[0m [0m[34m│[0m     BYTE_TO_SINT := [0m[33min[0m;
+#18 0.273     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'BYTE' to 'SINT'.[0m
+#18 0.273 
+#18 0.273 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'BOOL' to 'SINT'.[0m
+#18 0.273     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:454:21
+#18 0.273     [0m[34m│[0m
+#18 0.273 [0m[34m454[0m [0m[34m│[0m     BOOL_TO_SINT := [0m[33min[0m;
+#18 0.274     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'BOOL' to 'SINT'.[0m
+#18 0.274 
+#18 0.274 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LINT' to 'DWORD'.[0m
+#18 0.274     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:550:22
+#18 0.274     [0m[34m│[0m
+#18 0.274 [0m[34m550[0m [0m[34m│[0m     LINT_TO_DWORD := [0m[33min[0m;
+#18 0.274     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'LINT' to 'DWORD'.[0m
+#18 0.274 
+#18 0.274 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LINT' to 'WORD'.[0m
+#18 0.274     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:562:21
+#18 0.274     [0m[34m│[0m
+#18 0.274 [0m[34m562[0m [0m[34m│[0m     LINT_TO_WORD := [0m[33min[0m;
+#18 0.274     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'LINT' to 'WORD'.[0m
+#18 0.274 
+#18 0.274 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LINT' to 'BYTE'.[0m
+#18 0.274     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:574:21
+#18 0.274     [0m[34m│[0m
+#18 0.274 [0m[34m574[0m [0m[34m│[0m     LINT_TO_BYTE := [0m[33min[0m;
+#18 0.274     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'LINT' to 'BYTE'.[0m
+#18 0.274 
+#18 0.274 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DINT' to 'WORD'.[0m
+#18 0.274     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:610:21
+#18 0.274     [0m[34m│[0m
+#18 0.274 [0m[34m610[0m [0m[34m│[0m     DINT_TO_WORD := [0m[33min[0m;
+#18 0.274     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'DINT' to 'WORD'.[0m
+#18 0.274 
+#18 0.274 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DINT' to 'BYTE'.[0m
+#18 0.274     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:622:21
+#18 0.274     [0m[34m│[0m
+#18 0.274 [0m[34m622[0m [0m[34m│[0m     DINT_TO_BYTE := [0m[33min[0m;
+#18 0.274     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'DINT' to 'BYTE'.[0m
+#18 0.274 
+#18 0.274 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'INT' to 'BYTE'.[0m
+#18 0.274     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:670:20
+#18 0.274     [0m[34m│[0m
+#18 0.274 [0m[34m670[0m [0m[34m│[0m     INT_TO_BYTE := [0m[33min[0m;
+#18 0.274     [0m[34m│[0m                    [0m[33m^^[0m [0m[33mImplicit downcast from 'INT' to 'BYTE'.[0m
+#18 0.274 
+#18 0.274 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'DWORD'.[0m
+#18 0.274     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:742:23
+#18 0.274     [0m[34m│[0m
+#18 0.274 [0m[34m742[0m [0m[34m│[0m     ULINT_TO_DWORD := [0m[33min[0m;
+#18 0.274     [0m[34m│[0m                       [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'DWORD'.[0m
+#18 0.274 
+#18 0.274 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'WORD'.[0m
+#18 0.274     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:754:22
+#18 0.274     [0m[34m│[0m
+#18 0.274 [0m[34m754[0m [0m[34m│[0m     ULINT_TO_WORD := [0m[33min[0m;
+#18 0.275     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'WORD'.[0m
+#18 0.275 
+#18 0.275 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'BYTE'.[0m
+#18 0.275     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:766:22
+#18 0.275     [0m[34m│[0m
+#18 0.275 [0m[34m766[0m [0m[34m│[0m     ULINT_TO_BYTE := [0m[33min[0m;
+#18 0.275     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'BYTE'.[0m
+#18 0.275 
+#18 0.275 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'UDINT' to 'WORD'.[0m
+#18 0.275     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:802:22
+#18 0.275     [0m[34m│[0m
+#18 0.275 [0m[34m802[0m [0m[34m│[0m     UDINT_TO_WORD := [0m[33min[0m;
+#18 0.275     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'UDINT' to 'WORD'.[0m
+#18 0.275 
+#18 0.275 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'UDINT' to 'BYTE'.[0m
+#18 0.275     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:814:22
+#18 0.275     [0m[34m│[0m
+#18 0.275 [0m[34m814[0m [0m[34m│[0m     UDINT_TO_BYTE := [0m[33min[0m;
+#18 0.275     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'UDINT' to 'BYTE'.[0m
+#18 0.275 
+#18 0.275 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'UINT' to 'BYTE'.[0m
+#18 0.275     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/bit_num_conversion.st:862:21
+#18 0.275     [0m[34m│[0m
+#18 0.275 [0m[34m862[0m [0m[34m│[0m     UINT_TO_BYTE := [0m[33min[0m;
+#18 0.275     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'UINT' to 'BYTE'.[0m
+#18 0.275 
+#18 0.282 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LINT' to 'DINT'.[0m
+#18 0.282     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:682:24
+#18 0.282     [0m[34m│[0m
+#18 0.282 [0m[34m682[0m [0m[34m│[0m     WSTRING_TO_DINT := [0m[33mSTRING_TO_LINT(STR)[0m;
+#18 0.282     [0m[34m│[0m                        [0m[33m^^^^^^^^^^^^^^^^^^^[0m [0m[33mImplicit downcast from 'LINT' to 'DINT'.[0m
+#18 0.282 
+#18 0.282 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LREAL' to 'TIME'.[0m
+#18 0.282     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:771:22
+#18 0.282     [0m[34m│[0m
+#18 0.282 [0m[34m771[0m [0m[34m│[0m     LREAL_TO_TIME := [0m[33mROUND(IN)[0m;
+#18 0.283     [0m[34m│[0m                      [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'LREAL' to 'TIME'.[0m
+#18 0.283 
+#18 0.283 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LREAL' to 'TIME'.[0m
+#18 0.283     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:778:23
+#18 0.283     [0m[34m│[0m
+#18 0.283 [0m[34m778[0m [0m[34m│[0m     LREAL_TO_LTIME := [0m[33mROUND(IN)[0m;
+#18 0.283     [0m[34m│[0m                       [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'LREAL' to 'TIME'.[0m
+#18 0.283 
+#18 0.283 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'DATE'.[0m
+#18 0.283     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:790:22
+#18 0.283     [0m[34m│[0m
+#18 0.283 [0m[34m790[0m [0m[34m│[0m     LWORD_TO_DATE := [0m[33mIN[0m;
+#18 0.283     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'DATE'.[0m
+#18 0.283 
+#18 0.283 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'DATE'.[0m
+#18 0.283     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:797:23
+#18 0.283     [0m[34m│[0m
+#18 0.283 [0m[34m797[0m [0m[34m│[0m     LWORD_TO_LDATE := [0m[33mIN[0m;
+#18 0.283     [0m[34m│[0m                       [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'DATE'.[0m
+#18 0.283 
+#18 0.283 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'DATE_AND_TIME'.[0m
+#18 0.283     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:809:20
+#18 0.283     [0m[34m│[0m
+#18 0.283 [0m[34m809[0m [0m[34m│[0m     LWORD_TO_DT := [0m[33mIN[0m;
+#18 0.283     [0m[34m│[0m                    [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'DATE_AND_TIME'.[0m
+#18 0.283 
+#18 0.283 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'DATE_AND_TIME'.[0m
+#18 0.283     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:816:21
+#18 0.283     [0m[34m│[0m
+#18 0.283 [0m[34m816[0m [0m[34m│[0m     LWORD_TO_LDT := [0m[33mIN[0m;
+#18 0.283     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'DATE_AND_TIME'.[0m
+#18 0.283 
+#18 0.283 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'TIME_OF_DAY'.[0m
+#18 0.283     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:828:21
+#18 0.283     [0m[34m│[0m
+#18 0.283 [0m[34m828[0m [0m[34m│[0m     LWORD_TO_TOD := [0m[33mIN[0m;
+#18 0.283     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'TIME_OF_DAY'.[0m
+#18 0.283 
+#18 0.283 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'TIME_OF_DAY'.[0m
+#18 0.283     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:835:22
+#18 0.283     [0m[34m│[0m
+#18 0.283 [0m[34m835[0m [0m[34m│[0m     LWORD_TO_LTOD := [0m[33mIN[0m;
+#18 0.283     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'TIME_OF_DAY'.[0m
+#18 0.283 
+#18 0.283 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'TIME'.[0m
+#18 0.283     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:847:22
+#18 0.283     [0m[34m│[0m
+#18 0.283 [0m[34m847[0m [0m[34m│[0m     LWORD_TO_TIME := [0m[33mIN[0m;
+#18 0.284     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'TIME'.[0m
+#18 0.284 
+#18 0.284 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LWORD' to 'TIME'.[0m
+#18 0.284     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:854:23
+#18 0.284     [0m[34m│[0m
+#18 0.284 [0m[34m854[0m [0m[34m│[0m     LWORD_TO_LTIME := [0m[33mIN[0m;
+#18 0.284     [0m[34m│[0m                       [0m[33m^^[0m [0m[33mImplicit downcast from 'LWORD' to 'TIME'.[0m
+#18 0.284 
+#18 0.284 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'DATE'.[0m
+#18 0.284     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:866:22
+#18 0.284     [0m[34m│[0m
+#18 0.284 [0m[34m866[0m [0m[34m│[0m     ULINT_TO_DATE := [0m[33mIN[0m;
+#18 0.284     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'DATE'.[0m
+#18 0.284 
+#18 0.284 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'DATE'.[0m
+#18 0.284     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:873:23
+#18 0.284     [0m[34m│[0m
+#18 0.284 [0m[34m873[0m [0m[34m│[0m     ULINT_TO_LDATE := [0m[33mIN[0m;
+#18 0.284     [0m[34m│[0m                       [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'DATE'.[0m
+#18 0.284 
+#18 0.284 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'DATE_AND_TIME'.[0m
+#18 0.284     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:885:20
+#18 0.284     [0m[34m│[0m
+#18 0.284 [0m[34m885[0m [0m[34m│[0m     ULINT_TO_DT := [0m[33mIN[0m;
+#18 0.284     [0m[34m│[0m                    [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'DATE_AND_TIME'.[0m
+#18 0.284 
+#18 0.284 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'DATE_AND_TIME'.[0m
+#18 0.284     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:892:21
+#18 0.284     [0m[34m│[0m
+#18 0.284 [0m[34m892[0m [0m[34m│[0m     ULINT_TO_LDT := [0m[33mIN[0m;
+#18 0.284     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'DATE_AND_TIME'.[0m
+#18 0.284 
+#18 0.284 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'TIME_OF_DAY'.[0m
+#18 0.284     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:904:21
+#18 0.284     [0m[34m│[0m
+#18 0.284 [0m[34m904[0m [0m[34m│[0m     ULINT_TO_TOD := [0m[33mIN[0m;
+#18 0.284     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'TIME_OF_DAY'.[0m
+#18 0.284 
+#18 0.284 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'TIME_OF_DAY'.[0m
+#18 0.284     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:911:22
+#18 0.284     [0m[34m│[0m
+#18 0.284 [0m[34m911[0m [0m[34m│[0m     ULINT_TO_LTOD := [0m[33mIN[0m;
+#18 0.284     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'TIME_OF_DAY'.[0m
+#18 0.284 
+#18 0.284 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'TIME'.[0m
+#18 0.284     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:923:22
+#18 0.284     [0m[34m│[0m
+#18 0.284 [0m[34m923[0m [0m[34m│[0m     ULINT_TO_TIME := [0m[33mIN[0m;
+#18 0.284     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'TIME'.[0m
+#18 0.285 
+#18 0.285 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'TIME'.[0m
+#18 0.285     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:930:23
+#18 0.285     [0m[34m│[0m
+#18 0.285 [0m[34m930[0m [0m[34m│[0m     ULINT_TO_LTIME := [0m[33mIN[0m;
+#18 0.285     [0m[34m│[0m                       [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'TIME'.[0m
+#18 0.285 
+#18 0.285 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LREAL' to 'LINT'.[0m
+#18 0.285      [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/extra_functions.st:1040:21
+#18 0.285      [0m[34m│[0m
+#18 0.285 [0m[34m1040[0m [0m[34m│[0m     TRUNC__LREAL := [0m[33mIN[0m;
+#18 0.285      [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'LREAL' to 'LINT'.[0m
+#18 0.285 
+#18 0.287 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LREAL' to 'REAL'.[0m
+#18 0.287    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:10:22
+#18 0.287    [0m[34m│[0m
+#18 0.287 [0m[34m10[0m [0m[34m│[0m     LREAL_TO_REAL := [0m[33min[0m;
+#18 0.287    [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'LREAL' to 'REAL'.[0m
+#18 0.287 
+#18 0.287 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LREAL' to 'LINT'.[0m
+#18 0.287    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:22:22
+#18 0.287    [0m[34m│[0m
+#18 0.287 [0m[34m22[0m [0m[34m│[0m     LREAL_TO_LINT := [0m[33mROUND(in)[0m;
+#18 0.287    [0m[34m│[0m                      [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'LREAL' to 'LINT'.[0m
+#18 0.287 
+#18 0.287 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LREAL' to 'DINT'.[0m
+#18 0.287    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:34:22
+#18 0.287    [0m[34m│[0m
+#18 0.287 [0m[34m34[0m [0m[34m│[0m     LREAL_TO_DINT := [0m[33mROUND(in)[0m;
+#18 0.287    [0m[34m│[0m                      [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'LREAL' to 'DINT'.[0m
+#18 0.287 
+#18 0.287 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LREAL' to 'INT'.[0m
+#18 0.287    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:46:21
+#18 0.287    [0m[34m│[0m
+#18 0.287 [0m[34m46[0m [0m[34m│[0m     LREAL_TO_INT := [0m[33mROUND(in)[0m;
+#18 0.287    [0m[34m│[0m                     [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'LREAL' to 'INT'.[0m
+#18 0.288 
+#18 0.288 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LREAL' to 'SINT'.[0m
+#18 0.288    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:58:22
+#18 0.288    [0m[34m│[0m
+#18 0.288 [0m[34m58[0m [0m[34m│[0m     LREAL_TO_SINT := [0m[33mROUND(in)[0m;
+#18 0.288    [0m[34m│[0m                      [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'LREAL' to 'SINT'.[0m
+#18 0.288 
+#18 0.288 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LREAL' to 'ULINT'.[0m
+#18 0.288    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:70:23
+#18 0.288    [0m[34m│[0m
+#18 0.288 [0m[34m70[0m [0m[34m│[0m     LREAL_TO_ULINT := [0m[33mROUND(in)[0m;
+#18 0.288    [0m[34m│[0m                       [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'LREAL' to 'ULINT'.[0m
+#18 0.288 
+#18 0.288 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LREAL' to 'UDINT'.[0m
+#18 0.288    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:82:23
+#18 0.288    [0m[34m│[0m
+#18 0.288 [0m[34m82[0m [0m[34m│[0m     LREAL_TO_UDINT := [0m[33mROUND(in)[0m;
+#18 0.288    [0m[34m│[0m                       [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'LREAL' to 'UDINT'.[0m
+#18 0.288 
+#18 0.288 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LREAL' to 'UINT'.[0m
+#18 0.288    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:94:22
+#18 0.288    [0m[34m│[0m
+#18 0.288 [0m[34m94[0m [0m[34m│[0m     LREAL_TO_UINT := [0m[33mROUND(in)[0m;
+#18 0.288    [0m[34m│[0m                      [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'LREAL' to 'UINT'.[0m
+#18 0.288 
+#18 0.288 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LREAL' to 'USINT'.[0m
+#18 0.288     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:106:23
+#18 0.288     [0m[34m│[0m
+#18 0.288 [0m[34m106[0m [0m[34m│[0m     LREAL_TO_USINT := [0m[33mROUND(in)[0m;
+#18 0.288     [0m[34m│[0m                       [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'LREAL' to 'USINT'.[0m
+#18 0.288 
+#18 0.288 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'REAL' to 'DINT'.[0m
+#18 0.288     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:142:21
+#18 0.288     [0m[34m│[0m
+#18 0.288 [0m[34m142[0m [0m[34m│[0m     REAL_TO_DINT := [0m[33mROUND(in)[0m;
+#18 0.288     [0m[34m│[0m                     [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'REAL' to 'DINT'.[0m
+#18 0.288 
+#18 0.288 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'REAL' to 'INT'.[0m
+#18 0.288     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:154:20
+#18 0.288     [0m[34m│[0m
+#18 0.288 [0m[34m154[0m [0m[34m│[0m     REAL_TO_INT := [0m[33mROUND(in)[0m;
+#18 0.288     [0m[34m│[0m                    [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'REAL' to 'INT'.[0m
+#18 0.288 
+#18 0.288 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'REAL' to 'SINT'.[0m
+#18 0.288     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:166:21
+#18 0.288     [0m[34m│[0m
+#18 0.288 [0m[34m166[0m [0m[34m│[0m     REAL_TO_SINT := [0m[33mROUND(in)[0m;
+#18 0.289     [0m[34m│[0m                     [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'REAL' to 'SINT'.[0m
+#18 0.289 
+#18 0.289 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'REAL' to 'UDINT'.[0m
+#18 0.289     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:190:22
+#18 0.289     [0m[34m│[0m
+#18 0.289 [0m[34m190[0m [0m[34m│[0m     REAL_TO_UDINT := [0m[33mROUND(in)[0m;
+#18 0.289     [0m[34m│[0m                      [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'REAL' to 'UDINT'.[0m
+#18 0.289 
+#18 0.289 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'REAL' to 'UINT'.[0m
+#18 0.289     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:202:21
+#18 0.289     [0m[34m│[0m
+#18 0.289 [0m[34m202[0m [0m[34m│[0m     REAL_TO_UINT := [0m[33mROUND(in)[0m;
+#18 0.289     [0m[34m│[0m                     [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'REAL' to 'UINT'.[0m
+#18 0.289 
+#18 0.289 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'REAL' to 'USINT'.[0m
+#18 0.289     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:214:22
+#18 0.289     [0m[34m│[0m
+#18 0.289 [0m[34m214[0m [0m[34m│[0m     REAL_TO_USINT := [0m[33mROUND(in)[0m;
+#18 0.289     [0m[34m│[0m                      [0m[33m^^^^^^^^^[0m [0m[33mImplicit downcast from 'REAL' to 'USINT'.[0m
+#18 0.289 
+#18 0.289 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LINT' to 'REAL'.[0m
+#18 0.289     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:238:21
+#18 0.289     [0m[34m│[0m
+#18 0.289 [0m[34m238[0m [0m[34m│[0m     LINT_TO_REAL := [0m[33min[0m;
+#18 0.289     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'LINT' to 'REAL'.[0m
+#18 0.289 
+#18 0.289 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LINT' to 'DINT'.[0m
+#18 0.289     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:250:21
+#18 0.289     [0m[34m│[0m
+#18 0.289 [0m[34m250[0m [0m[34m│[0m     LINT_TO_DINT := [0m[33min[0m;
+#18 0.289     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'LINT' to 'DINT'.[0m
+#18 0.289 
+#18 0.289 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LINT' to 'INT'.[0m
+#18 0.289     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:262:20
+#18 0.289     [0m[34m│[0m
+#18 0.289 [0m[34m262[0m [0m[34m│[0m     LINT_TO_INT := [0m[33min[0m;
+#18 0.289     [0m[34m│[0m                    [0m[33m^^[0m [0m[33mImplicit downcast from 'LINT' to 'INT'.[0m
+#18 0.289 
+#18 0.289 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LINT' to 'SINT'.[0m
+#18 0.289     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:274:21
+#18 0.289     [0m[34m│[0m
+#18 0.289 [0m[34m274[0m [0m[34m│[0m     LINT_TO_SINT := [0m[33min[0m;
+#18 0.289     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'LINT' to 'SINT'.[0m
+#18 0.289 
+#18 0.289 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LINT' to 'UDINT'.[0m
+#18 0.289     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:298:22
+#18 0.289     [0m[34m│[0m
+#18 0.289 [0m[34m298[0m [0m[34m│[0m     LINT_TO_UDINT := [0m[33min[0m;
+#18 0.290     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'LINT' to 'UDINT'.[0m
+#18 0.290 
+#18 0.290 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LINT' to 'UINT'.[0m
+#18 0.290     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:310:21
+#18 0.290     [0m[34m│[0m
+#18 0.290 [0m[34m310[0m [0m[34m│[0m     LINT_TO_UINT := [0m[33min[0m;
+#18 0.290     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'LINT' to 'UINT'.[0m
+#18 0.290 
+#18 0.290 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LINT' to 'USINT'.[0m
+#18 0.290     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:322:22
+#18 0.290     [0m[34m│[0m
+#18 0.290 [0m[34m322[0m [0m[34m│[0m     LINT_TO_USINT := [0m[33min[0m;
+#18 0.290     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'LINT' to 'USINT'.[0m
+#18 0.290 
+#18 0.290 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DINT' to 'INT'.[0m
+#18 0.290     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:370:20
+#18 0.290     [0m[34m│[0m
+#18 0.290 [0m[34m370[0m [0m[34m│[0m     DINT_TO_INT := [0m[33min[0m;
+#18 0.290     [0m[34m│[0m                    [0m[33m^^[0m [0m[33mImplicit downcast from 'DINT' to 'INT'.[0m
+#18 0.290 
+#18 0.290 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DINT' to 'SINT'.[0m
+#18 0.290     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:382:21
+#18 0.290     [0m[34m│[0m
+#18 0.290 [0m[34m382[0m [0m[34m│[0m     DINT_TO_SINT := [0m[33min[0m;
+#18 0.290     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'DINT' to 'SINT'.[0m
+#18 0.290 
+#18 0.290 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DINT' to 'UINT'.[0m
+#18 0.290     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:418:21
+#18 0.290     [0m[34m│[0m
+#18 0.290 [0m[34m418[0m [0m[34m│[0m     DINT_TO_UINT := [0m[33min[0m;
+#18 0.290     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'DINT' to 'UINT'.[0m
+#18 0.290 
+#18 0.290 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DINT' to 'USINT'.[0m
+#18 0.290     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:430:22
+#18 0.290     [0m[34m│[0m
+#18 0.290 [0m[34m430[0m [0m[34m│[0m     DINT_TO_USINT := [0m[33min[0m;
+#18 0.290     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'DINT' to 'USINT'.[0m
+#18 0.290 
+#18 0.290 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'INT' to 'SINT'.[0m
+#18 0.290     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:490:20
+#18 0.290     [0m[34m│[0m
+#18 0.290 [0m[34m490[0m [0m[34m│[0m     INT_TO_SINT := [0m[33min[0m;
+#18 0.290     [0m[34m│[0m                    [0m[33m^^[0m [0m[33mImplicit downcast from 'INT' to 'SINT'.[0m
+#18 0.290 
+#18 0.290 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'INT' to 'USINT'.[0m
+#18 0.290     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:538:21
+#18 0.290     [0m[34m│[0m
+#18 0.290 [0m[34m538[0m [0m[34m│[0m     INT_TO_USINT := [0m[33min[0m;
+#18 0.290     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'INT' to 'USINT'.[0m
+#18 0.290 
+#18 0.291 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'REAL'.[0m
+#18 0.291     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:670:22
+#18 0.291     [0m[34m│[0m
+#18 0.291 [0m[34m670[0m [0m[34m│[0m     ULINT_TO_REAL := [0m[33min[0m;
+#18 0.291     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'REAL'.[0m
+#18 0.291 
+#18 0.291 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'LINT'.[0m
+#18 0.291     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:682:22
+#18 0.291     [0m[34m│[0m
+#18 0.291 [0m[34m682[0m [0m[34m│[0m     ULINT_TO_LINT := [0m[33min[0m;
+#18 0.291     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'LINT'.[0m
+#18 0.291 
+#18 0.291 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'DINT'.[0m
+#18 0.291     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:694:22
+#18 0.291     [0m[34m│[0m
+#18 0.291 [0m[34m694[0m [0m[34m│[0m     ULINT_TO_DINT := [0m[33min[0m;
+#18 0.291     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'DINT'.[0m
+#18 0.291 
+#18 0.291 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'INT'.[0m
+#18 0.291     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:706:21
+#18 0.291     [0m[34m│[0m
+#18 0.291 [0m[34m706[0m [0m[34m│[0m     ULINT_TO_INT := [0m[33min[0m;
+#18 0.291     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'INT'.[0m
+#18 0.291 
+#18 0.291 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'SINT'.[0m
+#18 0.291     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:718:22
+#18 0.291     [0m[34m│[0m
+#18 0.291 [0m[34m718[0m [0m[34m│[0m     ULINT_TO_SINT := [0m[33min[0m;
+#18 0.291     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'SINT'.[0m
+#18 0.291 
+#18 0.291 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'UDINT'.[0m
+#18 0.291     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:730:23
+#18 0.291     [0m[34m│[0m
+#18 0.291 [0m[34m730[0m [0m[34m│[0m     ULINT_TO_UDINT := [0m[33min[0m;
+#18 0.291     [0m[34m│[0m                       [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'UDINT'.[0m
+#18 0.291 
+#18 0.291 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'UINT'.[0m
+#18 0.291     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:742:22
+#18 0.291     [0m[34m│[0m
+#18 0.291 [0m[34m742[0m [0m[34m│[0m     ULINT_TO_UINT := [0m[33min[0m;
+#18 0.291     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'UINT'.[0m
+#18 0.291 
+#18 0.291 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'ULINT' to 'USINT'.[0m
+#18 0.291     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:754:23
+#18 0.291     [0m[34m│[0m
+#18 0.291 [0m[34m754[0m [0m[34m│[0m     ULINT_TO_USINT := [0m[33min[0m;
+#18 0.291     [0m[34m│[0m                       [0m[33m^^[0m [0m[33mImplicit downcast from 'ULINT' to 'USINT'.[0m
+#18 0.292 
+#18 0.292 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'UDINT' to 'DINT'.[0m
+#18 0.292     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:802:22
+#18 0.292     [0m[34m│[0m
+#18 0.292 [0m[34m802[0m [0m[34m│[0m     UDINT_TO_DINT := [0m[33min[0m;
+#18 0.292     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'UDINT' to 'DINT'.[0m
+#18 0.292 
+#18 0.292 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'UDINT' to 'INT'.[0m
+#18 0.292     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:814:21
+#18 0.292     [0m[34m│[0m
+#18 0.292 [0m[34m814[0m [0m[34m│[0m     UDINT_TO_INT := [0m[33min[0m;
+#18 0.292     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'UDINT' to 'INT'.[0m
+#18 0.292 
+#18 0.292 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'UDINT' to 'SINT'.[0m
+#18 0.292     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:826:22
+#18 0.292     [0m[34m│[0m
+#18 0.292 [0m[34m826[0m [0m[34m│[0m     UDINT_TO_SINT := [0m[33min[0m;
+#18 0.292     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'UDINT' to 'SINT'.[0m
+#18 0.292 
+#18 0.292 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'UDINT' to 'UINT'.[0m
+#18 0.292     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:850:22
+#18 0.292     [0m[34m│[0m
+#18 0.292 [0m[34m850[0m [0m[34m│[0m     UDINT_TO_UINT := [0m[33min[0m;
+#18 0.292     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'UDINT' to 'UINT'.[0m
+#18 0.292 
+#18 0.292 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'UDINT' to 'USINT'.[0m
+#18 0.292     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:862:23
+#18 0.292     [0m[34m│[0m
+#18 0.292 [0m[34m862[0m [0m[34m│[0m     UDINT_TO_USINT := [0m[33min[0m;
+#18 0.292     [0m[34m│[0m                       [0m[33m^^[0m [0m[33mImplicit downcast from 'UDINT' to 'USINT'.[0m
+#18 0.292 
+#18 0.292 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'UINT' to 'INT'.[0m
+#18 0.292     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:922:20
+#18 0.292     [0m[34m│[0m
+#18 0.292 [0m[34m922[0m [0m[34m│[0m     UINT_TO_INT := [0m[33min[0m;
+#18 0.292     [0m[34m│[0m                    [0m[33m^^[0m [0m[33mImplicit downcast from 'UINT' to 'INT'.[0m
+#18 0.292 
+#18 0.292 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'UINT' to 'SINT'.[0m
+#18 0.292     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:934:21
+#18 0.292     [0m[34m│[0m
+#18 0.292 [0m[34m934[0m [0m[34m│[0m     UINT_TO_SINT := [0m[33min[0m;
+#18 0.292     [0m[34m│[0m                     [0m[33m^^[0m [0m[33mImplicit downcast from 'UINT' to 'SINT'.[0m
+#18 0.292 
+#18 0.292 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'UINT' to 'USINT'.[0m
+#18 0.292     [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:970:22
+#18 0.292     [0m[34m│[0m
+#18 0.292 [0m[34m970[0m [0m[34m│[0m     UINT_TO_USINT := [0m[33min[0m;
+#18 0.292     [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'UINT' to 'USINT'.[0m
+#18 0.292 
+#18 0.292 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'USINT' to 'SINT'.[0m
+#18 0.292      [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/num_conversion.st:1042:22
+#18 0.292      [0m[34m│[0m
+#18 0.292 [0m[34m1042[0m [0m[34m│[0m     USINT_TO_SINT := [0m[33min[0m;
+#18 0.293      [0m[34m│[0m                      [0m[33m^^[0m [0m[33mImplicit downcast from 'USINT' to 'SINT'.[0m
+#18 0.293 
+#18 0.293 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DINT' to 'SINT'.[0m
+#18 0.293    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/numerical_functions.st:30:18
+#18 0.293    [0m[34m│[0m
+#18 0.293 [0m[34m30[0m [0m[34m│[0m     ABS__SINT := [0m[33mABS__DINT(IN)[0m;
+#18 0.293    [0m[34m│[0m                  [0m[33m^^^^^^^^^^^^^[0m [0m[33mImplicit downcast from 'DINT' to 'SINT'.[0m
+#18 0.293 
+#18 0.293 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'DINT' to 'INT'.[0m
+#18 0.293    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/numerical_functions.st:38:17
+#18 0.293    [0m[34m│[0m
+#18 0.293 [0m[34m38[0m [0m[34m│[0m     ABS__INT := [0m[33mABS__DINT(IN)[0m;
+#18 0.293    [0m[34m│[0m                 [0m[33m^^^^^^^^^^^^^[0m [0m[33mImplicit downcast from 'DINT' to 'INT'.[0m
+#18 0.293 
+#18 0.293 [0m[1m[38;5;11mwarning[E067][0m[1m: Implicit downcast from 'LREAL' to 'REAL'.[0m
+#18 0.293    [0m[34m┌─[0m /rusty/libs/stdlib/iec61131-st/numerical_functions.st:57:18
+#18 0.293    [0m[34m│[0m
+#18 0.293 [0m[34m57[0m [0m[34m│[0m     ABS__REAL := [0m[33mABS__LREAL(IN)[0m;
+#18 0.293    [0m[34m│[0m                  [0m[33m^^^^^^^^^^^^^^[0m [0m[33mImplicit downcast from 'LREAL' to 'REAL'.[0m
+#18 0.293 
+#18 0.299 Skipping undefined function: ABS
+#18 0.299 Skipping undefined function: LEFT
+#18 0.299 Skipping undefined function: RIGHT
+#18 0.299 Skipping undefined function: MID
+#18 0.299 Skipping undefined function: CONCAT
+#18 0.299 Skipping undefined function: INSERT
+#18 0.299 Skipping undefined function: DELETE
+#18 0.299 Skipping undefined function: REPLACE
+#18 0.299 Skipping undefined function: CONCAT_LTOD
+#18 0.299 Skipping undefined function: CONCAT_DT
+#18 0.299 Skipping undefined function: CONCAT_LDT
+#18 0.299 Skipping undefined function: SPLIT_DATE
+#18 0.299 Skipping undefined function: SPLIT_TOD
+#18 0.299 Skipping undefined function: SPLIT_LTOD
+#18 0.299 Skipping undefined function: SPLIT_DT
+#18 0.299 Skipping undefined function: SPLIT_LDT
+#18 0.300 Skipping undefined function: ADD
+#18 0.300 Skipping undefined function: MUL
+#18 0.300 Skipping undefined function: MUL_TIME
+#18 0.300 Skipping undefined function: MUL_LTIME
+#18 0.300 Skipping undefined function: DIV_TIME
+#18 0.300 Skipping undefined function: DIV_LTIME
+#18 0.300 Skipping undefined function: TRUNC
+#18 DONE 0.3s
+
+#19 [stage-0 13/14] WORKDIR /build/libs
+#19 DONE 0.0s
+
+#20 [stage-0 14/14] RUN clang++-14 -g -fsanitize=address         -fsanitize-coverage=trace-pc-guard         -c         -o /tmp/main.o         /build/ir/main.ll &&     ar rcs         libmain.a         /tmp/main.o
+#20 0.208 warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]
+#20 0.250 1 warning generated.
+#20 DONE 0.3s
+
+#21 exporting to image
+#21 exporting layers 0.1s done
+#21 exporting manifest sha256:ab03344e37a0004f2043a549d0f00b628ffa1afff1c21ebaa66359746e6d2ea7 done
+#21 exporting config sha256:504431874784dc5ce6f6264628361c51069dbeb4bfe07127b9aa7d6a8133c690 done
+#21 exporting attestation manifest sha256:55c6b5e968842f2cd564fef5a190f1008fe624265ed8f672e0f72342542a7efc done
+#21 exporting manifest list sha256:abba09cc987e73c9da1fd604f62ab6315e956800b9121f62b8bc71bd1386c3a1 done
+#21 naming to docker.io/library/plc-compiler-latest:scan_cycle_anaerobic_oobw_1 done
+#21 unpacking to docker.io/library/plc-compiler-latest:scan_cycle_anaerobic_oobw_1 0.1s done
+#21 DONE 0.2s

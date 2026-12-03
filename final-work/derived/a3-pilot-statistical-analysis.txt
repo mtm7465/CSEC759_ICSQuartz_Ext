@@ -1,0 +1,107 @@
+=== DISCOVERY AND COST ANALYSIS ===
+Total campaigns: 21
+
+C1 / B0
+  Discovery: 3/3 (100.0%)
+  95% Wilson CI: 43.9%–100.0%
+  Nondetections: 0
+  Median first seen: 2.274 s
+  Mean executions/sec: 516,581.7
+  Mean reported resets: 447,666.7
+
+C1 / H1
+  Discovery: 3/3 (100.0%)
+  95% Wilson CI: 43.9%–100.0%
+  Nondetections: 0
+  Median first seen: 2.237 s
+  Mean executions/sec: 518,745.5
+  Mean reported resets: 224,000.0
+
+P1 / B0
+  Discovery: 2/3 (66.7%)
+  95% Wilson CI: 20.8%–93.9%
+  Nondetections: 1
+  Median first seen: 8.865 s
+  Mean executions/sec: 497,839.3
+  Mean reported resets: 66,121,666.7
+
+P1 / B1
+  Discovery: 3/3 (100.0%)
+  95% Wilson CI: 43.9%–100.0%
+  Nondetections: 0
+  Median first seen: 1.766 s
+  Mean executions/sec: 497,954.0
+  Mean reported resets: 31,809,666.7
+
+P1 / H1
+  Discovery: 2/3 (66.7%)
+  95% Wilson CI: 20.8%–93.9%
+  Nondetections: 1
+  Median first seen: 11.732 s
+  Mean executions/sec: 512,901.1
+  Mean reported resets: 34,172,666.7
+
+V1 / B0
+  Discovery: 1/3 (33.3%)
+  95% Wilson CI: 6.1%–79.2%
+  Nondetections: 2
+  Median first seen: 5.123 s
+  Mean executions/sec: 458,080.1
+  Mean reported resets: 60,235,333.3
+
+V1 / H1
+  Discovery: 2/3 (66.7%)
+  95% Wilson CI: 20.8%–93.9%
+  Nondetections: 1
+  Median first seen: 17.897 s
+  Mean executions/sec: 523,464.5
+  Mean reported resets: 32,858,000.0
+
+=== PAIRED-SEED OUTCOMES ===
+
+C1: B0 vs H1
+  Matched seeds: 3
+  Both discovered: 3
+  Only B0: 0
+  Only H1: 0
+  Neither discovered: 0
+  Unmatched seeds: 0
+
+P1: B0 vs B1
+  Matched seeds: 3
+  Both discovered: 2
+  Only B0: 0
+  Only B1: 1
+  Neither discovered: 0
+  Unmatched seeds: 0
+
+P1: B0 vs H1
+  Matched seeds: 3
+  Both discovered: 1
+  Only B0: 1
+  Only H1: 1
+  Neither discovered: 0
+  Unmatched seeds: 0
+
+P1: B1 vs H1
+  Matched seeds: 3
+  Both discovered: 2
+  Only B1: 1
+  Only H1: 0
+  Neither discovered: 0
+  Unmatched seeds: 0
+
+V1: B0 vs H1
+  Matched seeds: 3
+  Both discovered: 1
+  Only B0: 0
+  Only H1: 1
+  Neither discovered: 1
+  Unmatched seeds: 0
+
+=== INTERPRETATION NOTES ===
+Wilson intervals describe individual discovery proportions.
+Paired comparisons are descriptive, not significance tests.
+First-seen medians include successful campaigns only.
+Reported resets are cumulative monitor measurements.
+Nondetection does not establish absence of a vulnerability.

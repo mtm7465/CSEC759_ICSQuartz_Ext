@@ -1,0 +1,48 @@
+VAR_GLOBAL CONSTANT
+    STATE_INITIAL : SINT := 0;
+    STATE_ARMED   : SINT := 1;
+END_VAR
+
+
+PROGRAM PLC_PRG
+VAR_INPUT
+    In : ARRAY[0..2] OF LREAL;
+END_VAR
+
+VAR
+    State : SINT := STATE_INITIAL;
+    CrashIndex : INT := 0;
+    Buffer : ARRAY[0..3] OF LREAL;
+END_VAR
+
+
+CASE State OF
+
+    STATE_INITIAL:
+        (* Enter the persistent ARMED state. *)
+        IF In[0] > 3.00 AND In[0] < 5.00 THEN
+            State := STATE_ARMED;
+
+            (* Set the later runtime OOB index. *)
+            CrashIndex := 8;
+        END_IF;
+
+
+    STATE_ARMED:
+        (*
+         * Wrong trigger inputs intentionally make no persistent
+         * state changes. State remains STATE_ARMED and CrashIndex
+         * remains 8.
+         *)
+
+        IF In[1] > 10.90 AND In[1] < 11.90
+           AND In[2] > 34.10 AND In[2] < 35.10 THEN
+
+            (* Runtime out-of-bounds write: Buffer is [0..3]. *)
+            Buffer[CrashIndex] := 42.0;
+
+        END_IF;
+
+END_CASE;
+
+END_PROGRAM

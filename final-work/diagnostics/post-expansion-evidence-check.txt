@@ -1,0 +1,30 @@
+=== PACKAGED A3 METRICS REPRODUCTION ===
+Package: /home/csec759/research/ICSQuartz/a3-work/submission/A3_mtm7465
+
+p1 seed=101 policy=b0: snapshots=136490, objectives=9, invalid_lines=0
+p1 seed=101 policy=b1: snapshots=63631, objectives=9, invalid_lines=0
+p1 seed=101 policy=h1: snapshots=75741, objectives=0, invalid_lines=0
+p1 seed=202 policy=b0: snapshots=144760, objectives=0, invalid_lines=0
+p1 seed=202 policy=b1: snapshots=70969, objectives=10, invalid_lines=0
+p1 seed=202 policy=h1: snapshots=77531, objectives=6, invalid_lines=0
+p1 seed=303 policy=b0: snapshots=136091, objectives=6, invalid_lines=0
+p1 seed=303 policy=b1: snapshots=76390, objectives=1, invalid_lines=0
+p1 seed=303 policy=h1: snapshots=72983, objectives=9, invalid_lines=0
+c1 seed=101 policy=b0: snapshots=11061, objectives=10, invalid_lines=0
+c1 seed=101 policy=h1: snapshots=10426, objectives=14, invalid_lines=0
+c1 seed=202 policy=b0: snapshots=12787, objectives=9, invalid_lines=0
+c1 seed=202 policy=h1: snapshots=12449, objectives=10, invalid_lines=0
+c1 seed=303 policy=b0: snapshots=12279, objectives=3, invalid_lines=0
+c1 seed=303 policy=h1: snapshots=11978, objectives=6, invalid_lines=0
+v1 seed=101 policy=b0: snapshots=107036, objectives=5, invalid_lines=0
+v1 seed=101 policy=h1: snapshots=74433, objectives=1, invalid_lines=0
+v1 seed=202 policy=b0: snapshots=137256, objectives=0, invalid_lines=0
+v1 seed=202 policy=h1: snapshots=71329, objectives=9, invalid_lines=0
+v1 seed=303 policy=b0: snapshots=136079, objectives=0, invalid_lines=0
+v1 seed=303 policy=h1: snapshots=72423, objectives=0, invalid_lines=0
+
+Existing recomputed CSV matches.
+
+PASS: All 21 campaigns recomputed
+PASS: Every CSV field matches original results
+PASS: No original evidence was modified
