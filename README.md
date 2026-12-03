@@ -8,6 +8,104 @@ This repository contains a student research extension of **ICSQuartz**, a mutati
 
 The research question is whether bounded retention, especially retention that increases with scan depth, improves crash-related objective discovery or its timing—and what that choice costs in execution throughput. The completed evaluation found **mixed discovery outcomes**, not a consistent advantage for depth-aware retention.
 
+## Reproduction quick start
+
+There are **two different levels of reproduction**. **Path A** checks the published implementation and derived results without Docker or the original raw fuzzing logs. **Path B** optionally runs a new fuzzing campaign, but requires a benchmark-specific Docker image **not distributed** in this repository. A clean-machine end-to-end Docker rebuild has not been verified.
+
+### Path A — Verify the published study (recommended for reviewers)
+
+**Requirements:** Git, Python 3 (standard library only), and a Rust compiler for the four standalone retention unit tests. No PLC hardware, Docker images, or long fuzzing runs are required.
+
+```bash
+git clone https://github.com/mtm7465/CSEC759_ICSQuartz_Ext.git
+cd CSEC759_ICSQuartz_Ext
+
+rustc --edition=2021 --test \
+  fuzzers/icsquartz/src/scan_cycle/retention.rs \
+  -o /tmp/icsquartz-retention-tests
+/tmp/icsquartz-retention-tests
+
+python3 - <<'PY'
+import csv
+from pathlib import Path
+with Path('results/final-v2/all-runs.csv').open(newline='', encoding='utf-8') as f:
+    rows = list(csv.DictReader(f))
+assert len(rows) == 180
+assert len({(r['benchmark'], r['policy'], r['seed']) for r in rows}) == 180
+assert all(r['valid'] == '1' for r in rows)
+for policy in ('b0', 'b1', 'h1'):
+    subset = [r for r in rows if r['policy'] == policy]
+    assert len(subset) == 60
+    print(f'{policy.upper()}: {sum(int(r["discovered"]) for r in subset)}/60')
+PY
+```
+
+**If the host lacks `rustc`:** The author's Ubuntu host did not have `rustc` on `PATH` on 2026-12-03, even though the original P1 Docker image includes a Rust build environment. If that image is already available, reviewers can run the four tests **inside the container**, without installing Rust on the host:
+
+```bash
+docker run --rm --network none \
+  -v "$PWD:/review:ro" -w /review \
+  --entrypoint /bin/bash icsquartz-a3-rebuilt:p1 -c '
+    rustc --version &&
+    rustc --edition=2021 --test \
+      fuzzers/icsquartz/src/scan_cycle/retention.rs \
+      -o /tmp/icsquartz-retention-tests &&
+    /tmp/icsquartz-retention-tests
+  '
+```
+
+This alternate test path **does require Docker and the prebuilt P1 image**, which is not distributed in the repository. A reviewer without the image can instead use an independently installed Rust compiler for Path A.
+
+**Expected:** The test summary says `4 passed; 0 failed`; the CSV check prints `B0: 39/60`, `B1: 39/60`, and `H1: 41/60`. This verifies the supplied policy logic and **internal consistency of derived results**, not a complete replay or independent validation of omitted crash artifacts. See [`results/final-v2/README.md`](results/final-v2/README.md) for metric definitions and evidence boundaries.
+
+### Optional Python environment for ICSQuartz orchestration
+
+The quick CSV audit above uses only the Python standard library; the four retention tests use Rust, so **neither needs a Python virtual environment**. The author reused the original ICSQuartz project virtual environment. Reviewers who need its separate Python orchestration utilities can create an optional isolated environment from this repository root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+# Recreate the package versions observed in the author's active venv on 2026-12-03:
+python -m pip install loguru==0.7.3 pandas==2.3.3 tabulate==0.10.0
+python -m pip list --format=freeze | grep -E '^(loguru|pandas|tabulate)=='
+```
+
+The author's **existing ICSQuartz project `(venv)`** (not a new environment created for this repository) reported Python **3.10.12**, `loguru==0.7.3`, `pandas==2.3.3`, and `tabulate==0.10.0` on 2026-12-03. The pinned command above recreates those *observed* package versions; it is **not proof** that the original A2/A3 experiments used precisely those Python package versions. The root `requirements.txt` remains unpinned for upstream compatibility. The final single-seed Bash/Docker runner and the CSV verification use Python 3's standard library and **do not require these packages**. Additional compiler, Rust, and Docker requirements are documented in [`docs/DOCKER_REPRODUCIBILITY.md`](docs/DOCKER_REPRODUCIBILITY.md).
+
+### Path B — Run an optional P1 matched-seed campaign
+
+**Additional requirements:** Linux, Python 3, Docker daemon access, CPU ID `1` available for LibAFL affinity, and the **already-built local image** `icsquartz-a3-rebuilt:p1` containing `/out/icsfuzz-demo`. The image is **not downloadable from this Git repository**, and its clean-machine rebuild procedure has not been verified. See [`docs/DOCKER_REPRODUCIBILITY.md`](docs/DOCKER_REPRODUCIBILITY.md).
+
+```bash
+# Confirm the existing P1 image has the expected executable.
+docker image inspect icsquartz-a3-rebuilt:p1 >/dev/null
+docker run --rm --network none --entrypoint /bin/sh \
+  icsquartz-a3-rebuilt:p1 \
+  -c 'test -x /out/icsfuzz-demo && echo "PASS: P1 executable present"'
+
+# With the required image and CPU available, run three P1 policies for an UNUSED seed.
+if [ -e final-work/formal/v2/p1/seed-1012 ]; then
+  echo 'Seed 1012 already has output; choose a different unused seed.'
+else
+  bash final-work/scripts/run-final-seed-libafl6-v2.sh p1 1012 1
+fi
+```
+
+**Expected:** The executable check prints `PASS: P1 executable present`. If all campaign steps succeed, the runner prints `PASS: p1/b0 saved`, `PASS: p1/b1 saved`, `PASS: p1/h1 saved`, and `PASS: matched campaign complete`. Each policy has a **120-second budget** (approximately six minutes of fuzzing in total, plus setup and evidence processing). Outputs are written under `final-work/formal/v2/p1/seed-1012/` and may consume substantial disk space. Seed `1012` is an example outside the published primary seeds `1002–1011`; select another unused positive seed if `1012` already exists. The runner **refuses to overwrite an existing case/seed directory**. New randomized runs are not expected to reproduce exactly identical discoveries; this example is optional and is **not required** to check the published CSVs.
+
+**Observed lightweight demonstration (original VM, 2026-12-03):** P1 seed `1012` finished all three policies with exit code `124` (the expected 120-second timeout). B0 recorded 56,489,695 executions and 1 objective; B1 recorded 59,782,478 executions and 0 objectives; H1 recorded 58,297,814 executions and 6 objectives. The `fuzzer_stats.json` and `console.log` SHA-256 checks passed for each policy. These are LibAFL objective counts, **not confirmed unique bugs**, and an independently rerun seed is not guaranteed to produce the same numbers. The demonstration data are deliberately excluded from the 180-campaign primary dataset and from Git.
+
+After your optional run, verify recorded file integrity without modifying the data:
+
+```bash
+for policy in b0 b1 h1; do
+  dir="final-work/formal/v2/p1/seed-1012/$policy"
+  (cd "$dir" && sha256sum -c checksums.sha256)
+done
+```
+
+The separate `bash final-work/scripts/check-docker-prerequisites.sh` inventory checks all 12 original-VM image tags and related files; on a fresh clone it will generally report missing images until they are prepared separately. The full 180-campaign command and raw-data aggregation requirements remain documented in the [build and experiment reproduction section](#build-tests-and-experiment-reproduction).
+
 ## Retention policies
 
 A *stale streak* counts consecutive PLC scan executions that do not change the persistent state. For the depth-aware policy, reset occurs when the streak reaches
@@ -170,7 +268,7 @@ The aggregator audits the raw directory and writes a new, timestamped analysis u
 - The study uses six selected PLC programs, not systematic program-size/workload scaling or a representative population of industrial controllers.
 - Six-lane concurrency may introduce shared-resource contention; the large T1 throughput regression is observational, not a per-decision CPU measurement.
 
-A complete treatment of methods, evidence, and limitations belongs in the **final project report**, which is being finalized separately and will be added to the repository along with the final presentation PDF before peer-review publication.
+Detailed methods, results, and limitations are presented in the [final project report](docs/ICSQuartz_Final_Project_Report_Draft_Final.docx). The [final presentation](docs/CSEC759%20ICSQuartz%20Final%201.pptx) and report are available in `docs/`.
 
 ## Credits, reuse, and license
 

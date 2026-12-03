@@ -17,3 +17,5 @@ all-results.txt
 /final-work/tuning/
 /a3-work/
 **/target/
+
+.venv/

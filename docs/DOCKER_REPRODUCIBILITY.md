@@ -1,6 +1,73 @@
-# Docker reproducibility: ICSQuartz final-v2 (working notes)
+# Docker reproducibility: ICSQuartz final-v2
 
-This document describes the *actual known dependencies* in the lightweight peer-review archive. It is intended to be placed at `docs/DOCKER_REPRODUCIBILITY.md` after the image inventory is confirmed. It is **not** a claim that the entire study rebuilds from a fresh machine.
+This document records the dependency and verification boundary for the published peer-review repository. It is **not** a claim that the entire study rebuilds from a fresh machine.
+
+## Environment and dependency setup
+
+**Recorded experimental host:** VMware-hosted Ubuntu 22.04.5 LTS (x86-64), eight logical CPUs, approximately 16 GiB RAM, Docker Engine 29.8.0. These values describe the original final evaluation, **not minimum requirements** for the CSV check or Rust unit tests. The full six-lane runner requires CPU IDs 1–6 to be available for LibAFL affinity and substantially more disk space for raw statistics.
+
+**Python paths are separate:** The CSV-verification snippets and the final single-seed Bash/Docker runner use Python 3's standard library. Neither requires a virtual environment or third-party Python packages. The author reused an **existing virtual environment from the upstream ICSQuartz project**, rather than creating a new environment for `CSEC759_ICSQuartz_Ext`.
+
+On **2026-12-03**, that existing `(venv)` reported Python **3.10.12**, `loguru==0.7.3`, `pandas==2.3.3`, and `tabulate==0.10.0`. These are *observed versions on that date*, not proven package versions for the original November experiments. The repository's inherited `requirements.txt` is unpinned.
+
+For reviewers wanting an optional Python environment for the upstream ICSQuartz orchestration utilities (not needed for the CSV audit or P1 Bash runner), from the repository root:
+
+```bash
+# Requires Python 3 and the venv module (e.g., python3-venv on Ubuntu).
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install loguru==0.7.3 pandas==2.3.3 tabulate==0.10.0
+python -m pip list --format=freeze | grep -E '^(loguru|pandas|tabulate)=='
+```
+
+The package versions above reproduce the observed Python environment only; they do not guarantee that every upstream orchestration path has all dependencies, and no clean-host installation of that workflow has been verified. Do not commit `.venv/` to the repository.
+
+**Toolchains recorded in the committed build sources:**
+
+| Component | Recorded version or reference | Source / boundary |
+| --- | --- | --- |
+| Host OS / Docker | Ubuntu 22.04.5 / Docker 29.8.0 | `final-work/environment/initial-environment.txt` |
+| Rust build base | `rust:1.76.0` | `fuzzers/icsquartz/Dockerfile` |
+| Rust nightly | `nightly-2024-07-02` | `fuzzers/icsquartz/Dockerfile` |
+| `sccache` | `0.11.0` | `fuzzers/icsquartz/Dockerfile` |
+| LibAFL | Commit `7c95afc42fd5e418a6efad3f39122bb915c0a10c` | `fuzzers/icsquartz/Dockerfile` |
+| Fuzzer LLVM/Clang | LLVM/Clang 18 packages | `fuzzers/icsquartz/Dockerfile` |
+| PLC compiler C++ compiler | `clang++-14` | `compiler/latest.Dockerfile` |
+| PLC compiler base | `ghcr.io/corbanvilla/rusty-address-sanitizer:address-sanitizer-x86_64` | Tag only, **not pinned by digest** |
+| A3 offline image | Local A2 P1 parent + `cargo build --release --locked --offline` | `fuzzers/icsquartz/Dockerfile.a3-offline` |
+
+The Rust and PLC compiler images are different stages; do not assume one installed Clang version replaces both. These Dockerfile references identify intended build inputs but do not establish that an independent clean build succeeds on a new host.
+
+For a read-only inventory on the original VM, without publishing a full `pip freeze` or private package indices:
+
+```bash
+python3 --version
+python3 -m pip --version
+python3 -m pip list --format=freeze | grep -E '^(loguru|pandas|tabulate)==' || true
+command -v rustc >/dev/null && rustc --version || echo 'Host rustc not installed (acceptable for Docker-only fuzzing)'
+docker --version
+docker image inspect icsquartz-a3-rebuilt:p1 --format '{{.Id}}'
+# Optional: inspect Rust inside the already-built fuzzer image (no host Rust installation):
+docker run --rm --network none --entrypoint rustc icsquartz-a3-rebuilt:p1 --version
+```
+
+**Rust-toolchain distinction:** The host `rustc --version` command returned `Command 'rustc' not found` on 2026-12-03. This is **not evidence that Rust was absent from the Docker build**: the Dockerfile installs `nightly-2024-07-02` and the prebuilt P1 image can be queried independently. Host Rust is optional if running the existing Docker image; for standalone host-side unit tests, install a compatible Rust compiler separately. The existing P1 image was inspected with the network disabled and reported `rustc 1.81.0-nightly (cf2df68d1 2024-07-01)`; `/out/icsfuzz-demo` was present and executable. This verifies the inspected image, not a clean-host rebuild.
+
+**Recommended lighter execution check (requires the already-built P1 image):**
+
+```bash
+# One target and one seed; three policies, each with a 120-second budget.
+# The script never overwrites results; choose an UNUSED seed.
+if [ -e final-work/formal/v2/p1/seed-1012 ]; then
+  echo 'Seed 1012 already has output; choose a different unused seed.'
+else
+  bash final-work/scripts/run-final-seed-libafl6-v2.sh p1 1012 1
+fi
+```
+
+This performs **three campaigns instead of 180**; it saves fresh raw results under `final-work/formal/v2/p1/seed-1012/`, requires allowed CPU ID 1 and Docker daemon access, and can consume nontrivial disk space. A successful run prints `PASS: p1/<policy> saved` for all three policies and `PASS: matched campaign complete`. The `1012` seed is an optional demonstration, **not part of the published ten-seed primary dataset (1002–1011)**. Different findings from a new randomized run do not, by themselves, invalidate the archived results. The required image is not distributed in this GitHub repository. The single-seed script will refuse to overwrite an existing run directory.
+
+**Observed seed-1012 demonstration (2026-12-03, original VM):** All three P1 policies completed successfully with their 120-second budgets and expected timeout exit code `124`. B0 had 56,489,695 executions and 1 recorded objective (133,593 monitoring snapshots); B1 had 59,782,478 executions and 0 objectives (74,187 snapshots); H1 had 58,297,814 executions and 6 objectives (69,695 snapshots). For every policy, both `fuzzer_stats.json` and `console.log` passed their SHA-256 checks. Counts are observed LibAFL objectives, not independently confirmed unique vulnerabilities. A fresh randomized run may differ. This new seed is excluded from the original primary dataset and the generated raw evidence remains ignored by Git. The demonstration used an **already-built local P1 Docker image** and therefore does not establish clean-machine image reconstruction.
 
 ## What is already reproducible from the repository
 
@@ -35,14 +102,13 @@ The W0, T1, and T2 compiler-stage tags are:
 
 ## Read-only inventory before attempting a build
 
-Place `ICSQuartz_Docker_Preflight.sh` in `final-work/scripts/check-docker-prerequisites.sh`, or run it directly from the repository root. It uses `docker info` and `docker image inspect`, checks the required source files, and reports missing prerequisites without building, starting, retagging, or deleting containers/images.
+From the repository root, run the included `final-work/scripts/check-docker-prerequisites.sh`. It uses `docker info` and `docker image inspect`, checks the required source files, and reports missing prerequisites without building, starting, retagging, or deleting containers/images.
 
 ```bash
-bash final-work/scripts/check-docker-prerequisites.sh \
-  | tee final-work/environment/docker-preflight-local.txt
+bash final-work/scripts/check-docker-prerequisites.sh
 ```
 
-If using `tee`, a nonzero exit code means that at least one requested image or repository file is missing. Review the output rather than assuming a failed check means the code is broken. The VM used for the original runs had Ubuntu 22.04.5, eight logical CPUs, about 16 GiB RAM, and Docker 29.8.0.
+The preflight exits nonzero if a requested image or repository file is missing; this does not by itself mean the source code is broken. To save a local copy, redirect the output to a temporary file outside the repository. The VM used for the original runs had Ubuntu 22.04.5, eight logical CPUs, about 16 GiB RAM, and Docker 29.8.0.
 
 ## Existing build sources and tested boundary
 
